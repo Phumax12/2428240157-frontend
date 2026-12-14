@@ -15,6 +15,7 @@
     "start": "node app.js",
     "dev": "node --watch app.js",
     "seed": "node seed.js",
+    "admin:create": "node scripts/createAdmin.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {

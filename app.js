@@ -9,6 +9,7 @@ const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
 
 const categoriesRoutes = require('./routes/categoriesRoutes'); 
 const businessRoutes = require('./routes/businessRoutes');
+const authRoutes = require('./routes/authRoutes');
 
 if (!process.env.JWT_SECRET) {
   console.error('JWT_SECRET belum diisi di .env');
@@ -33,6 +34,7 @@ app.get('/', (req, res) => {
 // ---------- Route per modul ----------
 app.use('/business', businessRoutes);
 app.use('/categories', categoriesRoutes); 
+app.use('/auth', authRoutes);
 
 // ---------- Handler 404 dan error handler (paling bawah) ----------
 app.use(notFoundHandler);

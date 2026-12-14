@@ -5,21 +5,33 @@ import BusinessesPage from './pages/BusinessesPage'
 import BusinessDetailPage from './pages/BusinessDetailPage'
 import CategoriesPage from './pages/CategoriesPage'
 import NotFoundPage from './pages/NotFoundPage'
+import RegisterPage from './pages/RegisterPage'
+import DataFormPage from './pages/DataFormPage'
+import LoginPage from './pages/LoginPage'
+import ManageBusinessesPage from './pages/ManageBusinessesPage'
+import ProtectedRoute from './components/ProtectedRoute'
+import { AuthProvider } from './contexts/AuthContext'
 import './App.css'
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="/business" element={<BusinessesPage />} />
-          <Route path="/business/:id" element={<BusinessDetailPage />} />
-          <Route path="/categories" element={<CategoriesPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="/business" element={<BusinessesPage />} />
+            <Route path="/business/:id" element={<BusinessDetailPage />} />
+            <Route path="/categories" element={<CategoriesPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/form-data" element={<ProtectedRoute><DataFormPage /></ProtectedRoute>} />
+            <Route path="/manage-businesses" element={<ProtectedRoute><ManageBusinessesPage /></ProtectedRoute>} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   )
 }
 

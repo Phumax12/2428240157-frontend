@@ -1,6 +1,9 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth'
 
 export default function Layout() {
+  const { user, isAuthenticated, logout } = useAuth()
+
   return (
     <div className="app-shell">
       <header className="navbar">
@@ -12,6 +15,19 @@ export default function Layout() {
           <NavLink to="/">Beranda</NavLink>
           <NavLink to="/business">Usaha</NavLink>
           <NavLink to="/categories">Kategori</NavLink>
+          {isAuthenticated ? (
+            <>
+              <NavLink to="/manage-businesses">Kelola</NavLink>
+              <NavLink to="/form-data">Form Data</NavLink>
+              <span className="nav-user">{user?.nama} · {user?.role}</span>
+              <button className="nav-logout" type="button" onClick={logout}>Keluar</button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/register">Daftar</NavLink>
+              <NavLink to="/login">Login</NavLink>
+            </>
+          )}
         </nav>
       </header>
       <main className="page-content">
