@@ -41,4 +41,7 @@ export const businessApi = {
 
 export const categoryApi = {
   getAll: async () => (await apiClient.get('/categories')).data,
+  create: async (payload) => (await apiClient.post('/categories', payload)).data,
+  update: async (id, payload) => (await apiClient.put(`/categories/${id}`, payload)).data,
+  remove: async (id) => apiClient.delete(`/categories/${id}`),
 }

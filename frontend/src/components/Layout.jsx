@@ -18,6 +18,7 @@ export default function Layout() {
           {isAuthenticated ? (
             <>
               <NavLink to="/manage-businesses">Kelola</NavLink>
+              {user?.role === 'admin' && <NavLink to="/manage-categories">Kelola kategori</NavLink>}
               <NavLink to="/form-data">Form Data</NavLink>
               <span className="nav-user">{user?.nama} · {user?.role}</span>
               <button className="nav-logout" type="button" onClick={logout}>Keluar</button>

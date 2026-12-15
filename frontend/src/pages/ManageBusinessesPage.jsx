@@ -5,7 +5,6 @@ import { businessApi, categoryApi } from '../services/api'
 
 const emptyForm = {
   namaUsaha: '',
-  businessId: '',
   namaPemilik: '',
   alamat: '',
   categoriesId: '',
@@ -69,7 +68,6 @@ export default function ManageBusinessesPage() {
     setEditingId(business._id)
     setForm({
       namaUsaha: business.namaUsaha || '',
-      businessId: business.businessId || '',
       namaPemilik: business.pemilik?.nama || '',
       alamat: business.pemilik?.alamat || '',
       categoriesId: business.categoriesId?._id || '',
@@ -85,7 +83,6 @@ export default function ManageBusinessesPage() {
     setNotice('')
     const payload = {
       namaUsaha: form.namaUsaha.trim(),
-      businessId: form.businessId.trim(),
       pemilik: { nama: form.namaPemilik.trim(), alamat: form.alamat.trim() },
       ...(form.categoriesId && { categoriesId: form.categoriesId }),
     }
@@ -145,7 +142,6 @@ export default function ManageBusinessesPage() {
         </div>
         <div className="form-fields-grid">
           <label className="form-field"><span>Nama usaha</span><input name="namaUsaha" required maxLength="120" value={form.namaUsaha} onChange={handleChange} /></label>
-          <label className="form-field"><span>ID usaha</span><input name="businessId" required maxLength="40" value={form.businessId} onChange={handleChange} /></label>
           <label className="form-field"><span>Nama pemilik</span><input name="namaPemilik" value={form.namaPemilik} onChange={handleChange} /></label>
           <label className="form-field"><span>Kota / alamat</span><input name="alamat" value={form.alamat} onChange={handleChange} /></label>
           <label className="form-field"><span>Kategori</span>

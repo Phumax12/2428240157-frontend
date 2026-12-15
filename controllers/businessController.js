@@ -1,6 +1,7 @@
 const Business = require('../models/businessModel');
 const Category = require('../models/categoriesModel');
 const { errorHttp } = require('../middlewares/errorHandler');
+const nextSequence = require('../utils/nextSequence');
 const LIMIT_DEFAULT = 10;
 const LIMIT_MAKS = 50;
 const FIELD_SORT = ['namaUsaha', 'businessId', 'createdAt'];
@@ -14,7 +15,8 @@ function angkaAman(nilai, bawaan, min, maks) {
 }
 
 exports.create = async (req, res) => {
-  const { namaUsaha, businessId, pemilik, categoriesId } = req.body;
+  const { namaUsaha, pemilik, categoriesId } = req.body;
+  const businessId = await nextSequence('businessId', Business, 'businessId', 'BIZ-');
   const business = await Business.create({ namaUsaha, businessId, pemilik, categoriesId });
   res.status(201).json(business);
 };
@@ -72,10 +74,10 @@ exports.getById = async (req, res) => {
 };
 
 exports.update = async (req, res) => {
-  const { namaUsaha, businessId, pemilik, categoriesId } = req.body;
+  const { namaUsaha, pemilik, categoriesId } = req.body;
   const data = await Business.findByIdAndUpdate(
     req.params.id,
-    { namaUsaha, businessId, pemilik, categoriesId },
+    { namaUsaha, pemilik, categoriesId },
     { returnDocument: 'after', runValidators: true }
   );
   if (!data) throw errorHttp(404, 'Data tidak ditemukan');

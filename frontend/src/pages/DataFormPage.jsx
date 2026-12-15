@@ -76,6 +76,27 @@ export default function DataFormPage() {
     setSubmittedData(values)
   }
 
+  const previewValues = submittedData || values
+  const previewGroups = [
+    {
+      title: 'Informasi kontak',
+      fields: [
+        ['nama', fieldLabels.nama],
+        ['email', fieldLabels.email],
+        ['telepon', fieldLabels.telepon],
+      ],
+    },
+    {
+      title: 'Alamat',
+      fields: [
+        ['alamat.jalan', fieldLabels['alamat.jalan']],
+        ['alamat.kota', fieldLabels['alamat.kota']],
+        ['alamat.provinsi', fieldLabels['alamat.provinsi']],
+        ['alamat.kodePos', fieldLabels['alamat.kodePos']],
+      ],
+    },
+  ]
+
   const renderField = (name, label, options = {}) => {
     const error = touched[name] && errors[name]
     const errorId = `data-${name.replace('.', '-')}-error`
@@ -109,7 +130,7 @@ export default function DataFormPage() {
 
       <div className="form-layout data-form-layout">
         <form className="form-card" noValidate onSubmit={handleSubmit}>
-          <p className="form-intro">Isi data pribadi dan alamat. Kota disimpan di state bersarang <strong>alamat.kota</strong>.</p>
+          <p className="form-intro">Isi data pribadi dan alamat dengan lengkap.</p>
           <div className="form-fields-grid">
             {renderField('nama', 'Nama lengkap', { autoComplete: 'name' })}
             {renderField('email', 'Email', { type: 'email', autoComplete: 'email' })}
@@ -125,16 +146,34 @@ export default function DataFormPage() {
             </div>
           </fieldset>
           <button className="button primary form-submit" type="submit">Validasi dan tampilkan data</button>
-          {submittedData && <p className="form-success" role="status">Data valid. Hasilnya ditampilkan dalam format JSON.</p>}
+          {submittedData && <p className="form-success" role="status">Data valid dan siap ditinjau.</p>}
         </form>
 
         <aside className="data-preview">
           <div className="preview-heading">
-            <div><span className="eyebrow">State form</span><h2>Pratinjau data</h2></div>
-            <span className="preview-status">{submittedData ? 'Valid' : 'Live'}</span>
+            <div><span className="eyebrow">Ringkasan</span><h2>Pratinjau data</h2></div>
+            <span className="preview-status" data-state={submittedData ? 'valid' : 'draft'}>
+              {submittedData ? 'Valid' : 'Draf'}
+            </span>
           </div>
-          <pre>{JSON.stringify(submittedData || values, null, 2)}</pre>
-          <p>Perubahan input langsung memperbarui state, termasuk field bertingkat seperti <strong>alamat.kota</strong>.</p>
+          <div className="preview-content" aria-live="polite">
+            {previewGroups.map((group) => (
+              <section className="preview-group" key={group.title}>
+                <h3>{group.title}</h3>
+                <dl className="preview-fields">
+                  {group.fields.map(([path, label]) => {
+                    const value = getNestedValue(previewValues, path)
+                    return (
+                      <div className={`preview-field${value ? '' : ' is-empty'}`} key={path}>
+                        <dt>{label}</dt>
+                        <dd>{value || 'Belum diisi'}</dd>
+                      </div>
+                    )
+                  })}
+                </dl>
+              </section>
+            ))}
+          </div>
         </aside>
       </div>
     </section>

@@ -5,6 +5,7 @@ require('dotenv').config({ quiet: true });
 const mongoose = require('mongoose');
 const Business = require('./models/businessModel');
 const Category = require('./models/categoriesModel');
+const Counter = require('./models/counterModel');
 
 const NAMA_USAHA = [
   'Anyaman Bambu Sari',
@@ -54,7 +55,11 @@ async function main() {
 
   try {
     await mongoose.connect(mongoUri);
-    await Promise.all([Business.deleteMany({}), Category.deleteMany({})]);
+    await Promise.all([
+      Business.deleteMany({}),
+      Category.deleteMany({}),
+      Counter.deleteMany({ _id: { $in: ['businessId', 'categoryCode'] } }),
+    ]);
 
     const categories = await Category.insertMany(KATEGORI);
     const businesses = NAMA_USAHA.map((namaUsaha, index) => ({
