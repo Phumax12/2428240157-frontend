@@ -36,6 +36,11 @@ app.use('/business', businessRoutes);
 app.use('/categories', categoriesRoutes); 
 app.use('/auth', authRoutes);
 
+// Vercel sends /api/* requests to the backend; keep matching API aliases.
+app.use('/api/business', businessRoutes);
+app.use('/api/categories', categoriesRoutes);
+app.use('/api/auth', authRoutes);
+
 // ---------- Handler 404 dan error handler (paling bawah) ----------
 app.use(notFoundHandler);
 app.use(errorHandler);
@@ -85,12 +90,23 @@ app.use(errorHandler);
 
 // module.exports = app;
 
-mongoose.connect(process.env.MONGODB_URI)
+const mongoUri = process.env.MONGODB_URI;
+
+if (!mongoUri || /<[^>]+>/.test(mongoUri)) {
+  console.error('MONGODB_URI belum valid. Di .env, ganti teks placeholder di antara < > dengan username dan password Database User MongoDB Atlas yang sebenarnya.');
+  process.exit(1);
+}
+
+mongoose.connect(mongoUri)
   .then(() => {
     console.log('Terhubung ke MongoDB');
     app.listen(PORT, () => console.log(`Server berjalan di http://localhost:${PORT}`));
   })
   .catch((err) => {
-    console.error('Gagal terhubung:', err.message);
+    if (err.code === 8000 || /authentication failed|bad auth/i.test(err.message)) {
+      console.error('Autentikasi MongoDB gagal. Periksa username/password pada Database User di MongoDB Atlas (bukan akun login Atlas), lalu pastikan password di-URL-encode jika mengandung karakter khusus.');
+    } else {
+      console.error('Gagal terhubung ke MongoDB:', err.message);
+    }
     process.exit(1);
   });
